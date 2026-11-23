@@ -155,10 +155,10 @@ function finish(win){
 function toMenu(){ token++; game = null; Input.setMode(null); Scene.setMode("menu"); Scene.setHype(0); UI.show("menu"); }
 
 /* ---------- boot ---------- */
-function boot(){
-  Scene.initScene(document.getElementById("scene"));
+async function boot(){
+  await Scene.initScene(document.getElementById("scene"));
   applySettings(); applyTheme(); Scene.setMode("menu");
-  Input.init({ onPower: UI.setPower, onCurve: UI.setCurve });
+  Input.init({ onPower: UI.setPower, onCurve: UI.setCurve, onDive:UI.setDive });
   UI.init({
     startMatch,
     reward: (c, x) => addRewards(c, x),
@@ -178,4 +178,5 @@ function boot(){
   addEventListener("pointerdown", unlockOnce);
   requestAnimationFrame(() => setTimeout(() => document.getElementById("loader")?.classList.add("hide"), 400));
 }
-try { boot(); } catch(e){ console.error(e); const l = document.querySelector("#loader .ld-tip"); if(l) l.textContent = "WebGL ERROR"; }
+if(location.hostname==='localhost')window.__game={get state(){return {match:game?.m,mode:Input.getMode(),scene:Scene.snapshot()};},sim:Scene.sim};
+boot().catch(e=>{console.error(e);const l=document.querySelector('#loader .ld-tip');if(l)l.textContent='O‘yin yuklanmadi. Sahifani yangilang.';});

@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the existing standalone Three.js game in public/game; its TanStack route only embeds it, preserving the game module boundaries.
+- Keep input and charge rules in public/game/js/controls.js and outcome rules in match.js, independent of rendering, so concrete keyboard and power rules can be tested.
+- Use the CC0 skinned character through player.js; pose offsets compose with each bone's rest quaternion so animation does not destroy its rig.
+- The localhost-only window.__game exposes state and sim(seconds); scene canvas data-scene-ready marks a rendered frame with loaded character assets for browser checks.

@@ -1,5 +1,6 @@
 // Pure game rules: shootout state, outcome resolution, AI decisions. No DOM / three.js.
 import { DIFF } from "./data.js";
+import { OVERPOWER } from './controls.js';
 export const GW = 3.66, GH = 2.44;
 const gauss = () => { let u=0,v=0; while(!u) u=Math.random(); while(!v) v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -35,6 +36,10 @@ export function resolveUserShot({ aim, power, curve, attrs, diff, sideHistory })
   const skill=(attrs.acc*0.6+attrs.pen*0.4)/100;
   const sigma=(1-skill)*0.75 + Math.max(0,power-0.85)*2.4;
   let tx=aim.x + gauss()*sigma, ty=aim.y + gauss()*sigma*0.6 + Math.max(0,power-0.9)*9 - Math.max(0,0.3-power)*1.2;
+  if(power>OVERPOWER){
+    tx+=gauss()*(power-OVERPOWER)*10;
+    ty=Math.max(GH+0.3+(power-OVERPOWER)*12,ty);
+  }
   const T=clamp(1.0 - power*0.5 - attrs.power/100*0.12, 0.34, 1.1);
   const arc=Math.max(0,(0.55-power))*1.2;
   const kind=classify(tx,ty);

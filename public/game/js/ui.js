@@ -193,13 +193,14 @@ export function hud(m){
       <div class="sb-dots"><div class="dots">${dots(m.home,"home")}</div><div class="dots">${dots(m.away,"away")}</div></div>
       <div class="sb-round ${m.sudden?"sd":""}">${m.sudden?t("suddenDeath"):`${t("round")} ${m.round}`}</div></div>
     <div class="duel glass"><span>⚽ <b>${esc(m.shooter)}</b></span><span class="vs">${t("homeAway")}</span><span>🧤 <b>${esc(m.keeper)}</b></span></div>
-    ${m.userShoots?`<div class="power glass"><i id="pw"></i></div><div class="curve-ind" id="cv">${t("curve")}<br>0</div>`:""}
+    ${m.userShoots?`<div class="power glass"><i id="pw"></i><b id="power-value">0%</b></div><div class="curve-ind" id="cv">${t("curve")}<br>0</div>`:`<div class="dive-picker" aria-label="${t('youKeep')}">${[0,1].map(row=>[0,1,2].map(col=>`<button data-dive="1" data-col="${col}" data-row="${row}" aria-label="${['↖','↑','↗','↙','↓','↘'][row*3+col]}">${['↖','↑','↗','↙','↓','↘'][row*3+col]}</button>`).join('')).join('')}</div>`}
     <div class="help glass" id="help">${m.userShoots?t("shootHelp"):t("keepHelp")}</div>
   </div><button class="hud-quit glass" data-act="quit" title="${t("quit")}">✕</button>`);
 }
-export function setPower(v){ const el=document.getElementById("pw"); if(el) el.style.height=Math.round(v*100)+"%"; }
+export function setPower(v){ const el=document.getElementById("pw"); if(el){el.style.height=Math.round(v*100)+"%";el.parentElement.classList.toggle('overcharged',v>0.92);}const val=document.getElementById('power-value');if(val)val.textContent=Math.round(v*100)+'%'; }
+export function setDive(col,row){document.querySelectorAll('[data-dive]').forEach(el=>{const active=Number(el.dataset.col)===col&&Number(el.dataset.row)===row;el.classList.toggle('selected',active);el.setAttribute('aria-pressed',String(active));});}
 export function setCurve(v){ const el=document.getElementById("cv"); if(el) el.innerHTML=`${t("curve")}<br>${v>0?"↻ ":v<0?"↺ ":""}${Math.abs(v).toFixed(1)}`; }
-export function hideHelp(){ const el=document.getElementById("help"); if(el) el.style.display="none"; }
+export function hideHelp(){ const el=document.getElementById("help"); if(el) el.style.display="none"; document.querySelector('.dive-picker')?.classList.add('committed'); }
 export function banner(text,cls="info"){ const a=$app(); a.querySelector(".banner")?.remove(); const d=document.createElement("div"); d.className="banner "+cls; d.textContent=text; a.appendChild(d); setTimeout(()=>d.remove(),1700); }
 
 /* ---------- result ---------- */

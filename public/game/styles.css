@@ -1,13 +1,13 @@
 :root{
-  --bg:#050a14; --glass:rgba(10,24,38,.62); --glass2:rgba(14,40,52,.72); --line:rgba(120,255,214,.18);
-  --neon:#2ee6a6; --blue:#3d9bff; --gold:#f2c14e; --red:#ff4d5e; --txt:#eaf4ff; --mut:#8ea6bf;
-  --r:16px; --hd:'Saira Condensed',sans-serif; --bd:'Barlow',sans-serif;
+  --bg:#050a14; --glass:rgba(16,23,21,.83); --glass2:rgba(29,38,33,.85); --line:rgba(233,242,236,.22);
+  --neon:#b8ee74; --blue:#c7dae0; --gold:#f2c14e; --red:#ff4d5e; --txt:#eaf4ff; --mut:#8ea6bf;
+  --r:8px; --hd:'Saira Condensed',sans-serif; --bd:'Barlow',sans-serif;
   --rar-common:#9fb0c3; --rar-rare:#3d9bff; --rar-epic:#b26bff; --rar-legendary:#f2c14e;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:var(--bd);user-select:none;-webkit-user-select:none;touch-action:none}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block}
-#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(2,6,14,.75) 100%)}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 65%,rgba(2,6,14,.25) 100%)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 input,select{font:inherit;color:var(--txt)}
 
@@ -156,3 +156,23 @@ input[type=range]{width:100%;accent-color:var(--neon)}
   .dot{width:11px;height:11px}
   .help{bottom:64px;font-size:12px}
 }
+
+/* Broadcast match presentation */
+.scoreboard{border-radius:4px;box-shadow:none;gap:4px;min-width:min(400px,78vw)}
+.sb-score{border-radius:2px;background:var(--txt);color:var(--bg)}
+.duel{border-radius:4px;max-width:94vw;white-space:normal;justify-content:center;text-align:center}
+.duel span{min-width:0;overflow-wrap:anywhere}
+.power{width:24px;border-radius:4px}
+.power b{position:absolute;right:30px;bottom:0;font-family:var(--hd);font-size:20px;color:var(--txt)}
+.power.overcharged{border-color:var(--red)}
+.power.overcharged b{color:var(--red)}
+.power::after{top:8%}
+.help{background:none;border:0;box-shadow:none;backdrop-filter:none;color:var(--txt);font-size:18px}
+.dive-picker{position:absolute;bottom:95px;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,64px);gap:6px;pointer-events:auto}
+.dive-picker button{width:64px;height:52px;border:1px solid var(--line);border-radius:4px;background:var(--glass);font-size:28px;color:var(--txt)}
+.dive-picker button.selected{background:var(--neon);color:var(--bg);border-color:var(--neon)}
+.dive-picker.committed{opacity:0;pointer-events:none}
+.banner{text-shadow:none;top:27%;font-size:48px}
+.banner.info{font-size:30px}
+@media(max-width:640px){.dive-picker{bottom:110px}.scoreboard{left:54%;min-width:74vw;padding:8px}.sb-team{gap:4px}.sb-main{gap:6px}.duel{font-size:12px;gap:6px}.duel b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
